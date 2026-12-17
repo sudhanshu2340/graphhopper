@@ -1,0 +1,25 @@
+graphhopper:
+  datareader.file: /data/india-latest.osm.pbf
+  graph.location: /data/graph-cache/india-truck
+  graph.dataaccess.default_type: FOREIGN_MMAP
+  graph.elevation.provider: noop
+  profiles:
+    - name: truck
+      custom_model_files: [truck.json]
+  profiles_ch: []
+  profiles_lm: []
+  graph.encoded_values: hgv_access, hgv_road_access, car_average_speed, road_class, max_width, max_height, max_weight, max_weight_except, max_speed, road_environment, ferry_speed
+  import.osm.ignored_highways: footway,construction,cycleway,path,steps
+  routing.max_visited_nodes: 1000000
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: 0.0.0.0
+  admin_connectors:
+    - type: http
+      port: 8990
+      bind_host: 127.0.0.1
+logging:
+  appenders:
+    - type: console
