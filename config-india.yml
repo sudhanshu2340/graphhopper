@@ -10,7 +10,7 @@ graphhopper:
   profiles_lm: []
   graph.encoded_values: hgv_access, hgv_road_access, car_average_speed, road_class, max_width, max_height, max_weight, max_weight_except, max_speed, road_environment, ferry_speed
   import.osm.ignored_highways: footway,construction,cycleway,path,steps
-  routing.max_visited_nodes: 1000000
+  routing.max_visited_nodes: 3000000
 server:
   application_connectors:
     - type: http
